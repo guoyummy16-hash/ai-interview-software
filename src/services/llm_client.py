@@ -8,6 +8,18 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
+# Streamlit Cloud 部署时从 st.secrets 读取配置（本地 .env 优先）
+try:
+    import streamlit as st
+    _st_secrets = st.secrets
+    for _key in ("LLM_PROVIDER", "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL"):
+        if not os.getenv(_key) or os.getenv(_key) in {"your_deepseek_api_key_here", ""}:
+            _val = _st_secrets.get(_key, "")
+            if _val:
+                os.environ[_key] = _val
+except Exception:
+    pass
+
 
 class LLMClient:
     def __init__(self) -> None:
