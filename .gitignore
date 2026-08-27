@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables (保护 API Key)
+.env
+.env.local
+.env.*.local
+
+# Data (运行时生成，不入库)
+data/tts_cache/
+data/voice_answers/
+data/hf_cache/
+data/resumes/*
+!data/resumes/demo_resume_backend.pdf
+data/parsed/*
+!data/parsed/demo_resume_backend.json
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+*.log
