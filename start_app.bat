@@ -52,7 +52,7 @@ if not exist ".env" (
   echo.
   echo [提示] 未找到 .env 配置文件。
   echo        如不配置，软件仍可运行但不调用 DeepSeek 大模型（使用本地规则评分）。
-  echo        如需启用 DeepSeek 大模型，请输入邮件中提供的 API Key：
+  echo        如需启用 DeepSeek 大模型，请输入您的 DeepSeek API Key（可从 https://platform.deepseek.com 获取）：
   echo.
   set /p "apikey=  请输入 DeepSeek API Key（直接回车跳过）: "
   if "!apikey!"=="" (
