@@ -1,4 +1,5 @@
 @echo off
+setlocal enabledelayedexpansion
 chcp 65001 >nul 2>nul
 cd /d "%~dp0"
 title AI模拟面试与能力提升软件
@@ -46,18 +47,25 @@ if errorlevel 1 (
   echo [OK] 核心依赖已安装
 )
 
-REM 检查 .env
+REM 检查 .env，没有则引导配置
 if not exist ".env" (
-  echo [警告] 未找到 .env 文件，将使用本地规则模式运行（不调用 DeepSeek 大模型）。
-  echo        如需启用 DeepSeek 大模型，请在当前文件夹下创建 .env 文件，填入以下内容：
-  echo        LLM_PROVIDER=compatible
-  echo        OPENAI_API_KEY=你的API Key
-  echo        OPENAI_BASE_URL=https://api.deepseek.com
-  echo        OPENAI_MODEL=deepseek-chat
-  echo        或直接复制 .env.deepseek.example 文件，填入 API Key 即可。
   echo.
-  choice /c YN /m "是否继续启动（本地规则模式）"
-  if errorlevel 2 exit /b 0
+  echo [提示] 未找到 .env 配置文件。
+  echo        如不配置，软件仍可运行但不调用 DeepSeek 大模型（使用本地规则评分）。
+  echo        如需启用 DeepSeek 大模型，请输入邮件中提供的 API Key：
+  echo.
+  set /p "apikey=  请输入 DeepSeek API Key（直接回车跳过）: "
+  if "!apikey!"=="" (
+    echo [提示] 跳过配置，使用本地规则模式启动。
+  ) else (
+    (
+      echo LLM_PROVIDER=compatible
+      echo OPENAI_API_KEY=!apikey!
+      echo OPENAI_BASE_URL=https://api.deepseek.com
+      echo OPENAI_MODEL=deepseek-chat
+    ) > ".env"
+    echo [OK] .env 文件已创建，DeepSeek 大模型已配置。
+  )
 )
 
 echo.
